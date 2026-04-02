@@ -15,13 +15,13 @@ interface GameImage {
 // ─── Configuration — edit this to swap images ─────────────────────────────────
 
 const IMAGE_PATHS = [
-  "/logos/image3.png",
-  "/logos/bently3.png",
-  "/logos/maybach.png",
-  "/logos/alfaromeo.png",
-  "/logos/mitsubishi.png",
-  "/logos/citroen.png",
-  "/logos/maserati.png"
+  "/logos/cloudflare3.png",
+  "/logos/openAI.png",
+  "/logos/figma.png",
+  "/logos/discord3.png",
+  "/logos/postman3.png",
+  "/logos/stackoverflow.png"
+
 ];
 
 const IMAGES: GameImage[] = IMAGE_PATHS.map((src, index) => ({
@@ -30,7 +30,7 @@ const IMAGES: GameImage[] = IMAGE_PATHS.map((src, index) => ({
   alt: `Logo ${index + 1}`
 }));
 
-const DEFAULT_BLUR = 12; // px — default blur applied to all images
+const DEFAULT_BLUR = 18; // px — default blur applied to all images
 const TIMER_START = 10;  // seconds per image
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -148,14 +148,14 @@ export default function GamePage() {
       if (document.activeElement?.tagName === "INPUT" || document.activeElement?.tagName === "TEXTAREA") {
         return;
       }
-      
+
       if (e.key === "ArrowLeft") {
         handlePrev();
       } else if (e.key === "ArrowRight") {
         handleNext();
       } else if (e.key === " ") {
         e.preventDefault(); // Prevent scrolling
-        setTimerActive((a) => !a); 
+        setTimerActive((a) => !a);
       } else if (e.key === "Enter") {
         e.preventDefault(); // Prevent anything from activating
         setIsRevealed(true);
@@ -176,8 +176,8 @@ export default function GamePage() {
     timeLeft <= 3
       ? "text-red-500 mix-blend-screen animate-pulse"
       : timeLeft <= 5
-      ? "text-yellow-400"
-      : "text-white";
+        ? "text-yellow-400"
+        : "text-white";
 
   return (
     <main className="h-screen w-screen flex flex-col overflow-hidden bg-black select-none">
@@ -203,7 +203,7 @@ export default function GamePage() {
             </span>
             {/* Progress Bar under Timer */}
             <div className="w-full h-2 bg-white/10 mt-1 rounded-full overflow-hidden">
-              <div 
+              <div
                 className={["h-full transition-all duration-1000 ease-linear", timeLeft <= 3 ? "bg-red-500" : "bg-white"].join(" ")}
                 style={{ width: `${(timeLeft / TIMER_START) * 100}%` }}
               />
@@ -278,6 +278,7 @@ export default function GamePage() {
                   src={img.src}
                   alt={img.alt}
                   fill
+                  sizes="(max-width: 896px) 100vw, 896px"
                   className="object-contain transition-all duration-500 ease-in-out"
                   style={{ filter: isRevealed ? 'blur(0px)' : `blur(${img.blurLevel ?? DEFAULT_BLUR}px)` }}
                   priority={i === currentIndex}
