@@ -15,9 +15,13 @@ interface GameImage {
 // ─── Configuration — edit this to swap images ─────────────────────────────────
 
 const IMAGE_PATHS = [
-  "/logos/logo1.png",
-  "/logos/logo2.png",
-  "/logos/logo3.png"
+  "/logos/image3.png",
+  "/logos/bently3.png",
+  "/logos/maybach.png",
+  "/logos/alfaromeo.png",
+  "/logos/mitsubishi.png",
+  "/logos/citroen.png",
+  "/logos/maserati.png"
 ];
 
 const IMAGES: GameImage[] = IMAGE_PATHS.map((src, index) => ({
@@ -128,14 +132,14 @@ export default function GamePage() {
 
   // Timer logic
   useEffect(() => {
-    if (!timerActive) return;
+    if (!timerActive || isRevealed) return;
     if (timeLeft <= 0) {
-      handleNext();
+      // Stop at 0, wait for manual reveal
       return;
     }
     const id = setInterval(() => setTimeLeft((t) => t - 1), 1000);
     return () => clearInterval(id);
-  }, [timerActive, timeLeft, handleNext]);
+  }, [timerActive, timeLeft, isRevealed]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -154,7 +158,7 @@ export default function GamePage() {
         setTimerActive((a) => !a); 
       } else if (e.key === "Enter") {
         e.preventDefault(); // Prevent anything from activating
-        setIsRevealed((r) => !r);
+        setIsRevealed(true);
       } else if (e.key.toLowerCase() === "r") {
         setTimeLeft(TIMER_START);
       }
@@ -182,7 +186,7 @@ export default function GamePage() {
       <header className="flex items-center justify-between px-8 py-4 shrink-0">
         {/* Game title */}
         <h1 className="text-3xl font-bold tracking-widest uppercase text-white drop-shadow-sm">
-          Blur Logo Game
+          Blur & Guess
         </h1>
 
         {/* Timer + controls */}
@@ -207,18 +211,25 @@ export default function GamePage() {
           </div>
 
           {/* Timer action buttons */}
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1 justify-center">
             <button
               onClick={() => setTimerActive((a) => !a)}
               className="px-3 py-1 rounded text-xs font-medium bg-white/10 hover:bg-white/20 transition-colors"
             >
-              {timerActive ? "Pause" : "Start"}
+              {!timerActive || isRevealed ? "Start" : "Pause"}
             </button>
             <button
               onClick={resetTimer}
               className="px-3 py-1 rounded text-xs font-medium bg-white/10 hover:bg-white/20 transition-colors"
             >
               Reset
+            </button>
+            <button
+              onClick={() => setIsRevealed(true)}
+              disabled={isRevealed}
+              className="px-3 py-1 rounded text-xs font-medium bg-blue-500/80 hover:bg-blue-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Reveal
             </button>
           </div>
         </div>
@@ -279,6 +290,16 @@ export default function GamePage() {
           <span className="absolute top-3 right-3 bg-black/60 text-white/60 text-xs font-mono px-2 py-1 rounded-md backdrop-blur-sm">
             {currentIndex + 1} / {IMAGES.length}
           </span>
+
+          {/* Answer Revealed Indicator */}
+          <div
+            className={[
+              "absolute top-3 left-3 px-3 py-1 rounded-md font-bold text-xs uppercase tracking-wider backdrop-blur-md transition-all duration-500 ease-in-out",
+              isRevealed ? "opacity-100 bg-green-500/80 text-white shadow-lg" : "opacity-0 pointer-events-none translate-y-[-10px]"
+            ].join(" ")}
+          >
+            Answer Revealed
+          </div>
         </div>
       </section>
 
